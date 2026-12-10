@@ -1,0 +1,16 @@
+parse:
+  additional_commands:
+    machi_add_module:
+      kwargs:
+        TARGET_NAME: 1
+        SOURCES: "*"
+        MODULES: "*"
+        EXCLUDE_MODULES: "*"
+        DEFINES: "*"
+
+format:
+  tab_size: 4
+  line_width: 100
+  dangle_parens: true
+  dangle_align: prefix
+  max_subgroups_hwrap: 0

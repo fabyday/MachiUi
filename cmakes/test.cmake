@@ -45,38 +45,48 @@ function(addTest targetName sources engineObject)
     )
 endfunction()
 
-function(machi_add_test)
-    set(PREFIX "MACHI_TEST")
-    set(ARGN 0)
-    set(OptionalArgs OPTIONAL)
-    set(oneValueArgs TargetName)
+# test statement
+if(DEFINED CMAKE_SCRIPT_MODE_FILE)
+    message("include ${CMAKE_CURRENT_LIST_DIR}/module.cmake")
+    include(${CMAKE_CURRENT_LIST_DIR}/module.cmake)
+endif()
+
+# ###########################################################
+#[[
+
+    Create Mock Modules
+    TargetName 
+#]]
+# ###########################################################
+function(machi_add_test_module)
+    set(optionalArgs OPTIONAL)
+    set(oneValueArgs ModuleName)
     set(multiValueArgs
-        SOURCES
+        # SOURCES
         REPLACE_SOURCES
         EXCLUDE_SOURCES
         REPLACE_MODULES
         EXCLUDE_MODULES
         DEFINES
     )
-    cmake_parse_arguments(PARSE_ARGV ${ARGN} ${PREFIX}
-        "${OptionalArgs}"
+    cmake_parse_arguments(PARSE_ARGV 0 "ARG"
+        "${optionalArgs}"
         "${oneValueArgs}"
         "${multiValueArgs}")
 
-    message(STATUS
-        "${PREFIX} : ${ARGN} \n"
-        "targetName : ${${PREFIX}_TargetName}\n "
-        "${${PREFIX}_SOURCES} "
-        "${${PREFIX}_REPLACE_SOURCES} "
-        "${${PREFIX}_EXCLUDE_SOURCES} "
-        "${${PREFIX}_REPLACE_MODULES} "
-        "${${PREFIX}_EXCLUDE_MODULES} "
-        "${${PREFIX}_DEFINES}"
-    )
+    if(NOT ARG_ModuleName)
+        message(FATAL_ERROR "Module Name is required.")
+    endif()
+
+    has_module(EXISTS ARG_ModuleName)
+
+    if(NOT EXISTS)
+        message(FATAL_ERROR "Module isn't exists")
+    endif()
+
 endfunction()
 
-
-#this is for testing
+# this is for testing
 if(DEFINED CMAKE_SCRIPT_MODE_FILE)
     machi_add_test(TargetName "target1" SOURCES "a.cpp;b.cpp" REPLACE_SOURCES "c.cpp")
 endif()
