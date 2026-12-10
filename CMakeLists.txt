@@ -18,7 +18,7 @@ else()
 endif()
 include("./cmakes/helper.cmake")
 # DEPS
-add_subdirectory(ThirdParty/yoga/yoga)
+
 add_subdirectory(ThirdParty/quickjs)
 if(${DEFAULT_LOGGER})
     add_subdirectory(ThirdParty/spdlog)

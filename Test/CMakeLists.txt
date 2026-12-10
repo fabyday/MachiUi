@@ -12,6 +12,7 @@ FetchContent_MakeAvailable(googletest)
 # helper for creating google-test targets
 include(${PROJECT_SOURCE_DIR}/cmakes/test.cmake)
 add_subdirectory(UnitTest)
+add_subdirectory(Playgrounds/DI)
 # 2. 테스트 실행 파일 생성
 # call helper from cmakes/test.cmake; additional libs can be listed after the
 # source list (MachiUi in this case).

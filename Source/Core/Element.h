@@ -1,7 +1,9 @@
 #pragma once
 #include <string>
 #include <unordered_map>
-#include <yoga/Yoga.h>
+#include "Layout/LayoutStyle.h"
+#include "Layout/LayoutResult.h"
+#include "Layout/LayoutConstraints.h"
 
 #include <memory>
 #include <variant>
@@ -18,7 +20,8 @@ public:
     using AttrValue = std::variant<std::monostate, bool, int, float, std::string>;
 
 private:
-    YGNodeRef ygNode;
+    layout::LayoutStyle style;
+    layout::LayoutResult placement;
 
     SceneGraph *sceneGraph = nullptr;
 
@@ -61,10 +64,7 @@ public:
     void setText(const std::string &text)
     {
         this->text = text;
-        if (YGNodeHasMeasureFunc(this->ygNode))
-        {
-            YGNodeMarkDirty(this->ygNode);
-        }
+
     }
 
     void setVisible(bool visible)
@@ -121,10 +121,11 @@ public:
         return dirtyFlag;
     }
 
-    YGNodeRef getLayoutNode() const
-    {
-        return ygNode;
-    }
+    layout::LayoutStyle &layoutStyle() { return style; }
+    const layout::LayoutStyle &layoutStyle() const { return style; }
+    layout::LayoutResult &layoutResult() { return placement; }
+    const layout::LayoutResult &layoutResult() const { return placement; }
+    virtual layout::Size measureContent(layout::LayoutConstraints) const { return {}; }
 
     const std::vector<Element *> &getChildren() const
     {

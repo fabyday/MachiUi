@@ -13,7 +13,7 @@ cd build-metal
 ```
 
 The example loads `assets/TestUI/dist/TestUI.js` using QuickJS, creates the React
-native tree, lays it out with Yoga, and renders it with Metal. The window displays
+native tree, lays it out with the layout engine, and renders it with Metal. The window displays
 the current TestUI demo. Close the window to exit. Run `./test2 --frames 120` for a bounded
 smoke run or `MTL_DEBUG_LAYER=1 ./test2 --frames 120` for Metal API validation.
 

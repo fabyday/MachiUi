@@ -1,5 +1,5 @@
 
-file(GLOB CoreSource "./Core/*.cpp")
+file(GLOB CoreSource "./Core/*.cpp" "./Layout/*.cpp")
 file(GLOB RendererSource "./Renderer/*.cpp")
 if(WIN32)
     file(GLOB DX12Source "./Renderer/Backend/DX12/*.cpp")
@@ -34,8 +34,8 @@ endif()
 
 
 add_library(MachiUi_OBJECT_DEPS INTERFACE)
-target_include_directories(MachiUi_OBJECT_DEPS INTERFACE ${PROJECT_SOURCE_DIR}/ThirdParty/yoga ${PROJECT_SOURCE_DIR}/ThirdParty/yoga ${PROJECT_SOURCE_DIR}/Source)
-target_link_libraries(MachiUi_OBJECT_DEPS INTERFACE qjs yogacore spdlog::spdlog ${OS_RELATED_LIBS} MachiUi_OBJECT_DEPS boost_di)
+target_include_directories(MachiUi_OBJECT_DEPS INTERFACE ${PROJECT_SOURCE_DIR}/Source)
+target_link_libraries(MachiUi_OBJECT_DEPS INTERFACE qjs spdlog::spdlog ${OS_RELATED_LIBS} MachiUi_OBJECT_DEPS boost_di)
 
 
 add_library(MachiUi_OBJECT OBJECT ${Source})
@@ -47,8 +47,8 @@ target_link_libraries(MachiUi_OBJECT PRIVATE MachiUi_OBJECT_DEPS)
 
 
 
-# target_link_libraries(MachiUi_OBJECT PRIVATE qjs yogacore spdlog::spdlog ${OS_RELATED_LIBS})
-# target_include_directories(MachiUi_OBJECT PRIVATE ${PROJECT_SOURCE_DIR}/ThirdParty/yoga ${PROJECT_SOURCE_DIR}/Source)
+# target_link_libraries(MachiUi_OBJECT PRIVATE qjs spdlog::spdlog ${OS_RELATED_LIBS})
+# target_include_directories(MachiUi_OBJECT PRIVATE ${PROJECT_SOURCE_DIR}/Source)
 
 # # 
 

@@ -31,7 +31,7 @@ use a dedicated rendering view rather than a view with an existing custom layer.
 
 DrawText renders a single line using an 18-point macOS system font and a
 premultiplied bitmap texture. SetClip, PushLayer, and textured rectangles remain
-unimplemented. Text wrapping, font styling, and exact font-based Yoga measurement
+unimplemented. Text wrapping, font styling, and exact font-based layout measurement
 are not implemented; the current layout uses a basic text-size estimate.
 See `Assets/TestUI/README.md` for the React asset example.
 

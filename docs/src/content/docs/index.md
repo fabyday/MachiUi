@@ -5,13 +5,13 @@ sidebar:
   order: 1
 ---
 
-MachiUI is a C++17 UI engine that renders declarative interfaces through a native graphics backend instead of embedding a browser engine. It combines a React-style JavaScript runtime, Yoga-based layout, and a platform renderer such as DirectX 12 or Metal.
+MachiUI is a C++17 UI engine that renders declarative interfaces through a native graphics backend instead of embedding a browser engine. It combines a React-style JavaScript runtime, native layout, and a platform renderer such as DirectX 12 or Metal.
 
 ## What MachiUI Provides
 
 - A native scene graph for UI elements.
 - A React reconciler bridge running on QuickJS.
-- Flexbox layout powered by Yoga.
+- Flexbox layout implemented in C++.
 - A DirectX 12 renderer for Windows.
 - A basic Metal renderer for macOS.
 - Native input dispatch on Windows; macOS event forwarding remains unfinished.

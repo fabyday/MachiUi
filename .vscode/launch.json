@@ -33,6 +33,16 @@
         }
       ],
       "preLaunchTask": "CMake: build"
+    },
+    {
+      "name": "macOS Debug",
+      "type": "lldb",
+      "request": "launch",
+      "program": "${command:cmake.launchTargetPath}",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "terminal": "integrated",
+      "preLaunchTask": "CMake: build"
     }
   ]
 }

@@ -1,3 +1,4 @@
+#include "Layout/LayoutEngine.h"
 #include <gtest/gtest.h>
 #include <Scripting/ScriptManager.h>
 #include <Core/ActionRegistry.h>
@@ -10,7 +11,7 @@
 #include <Core/SceneGraph.h>
 #include <Core/SceneManager.h>
 #include <Core/ServiceProvider.h>
-#include <yoga/Yoga.h>
+
 
 #include <sstream>
 #include <string>
@@ -197,9 +198,7 @@ TEST(MouseDispatchTest, ClickTargetsTopmostRenderedElementAndBubbles)
     sceneManager->updateAttribute(top->getUid(), "width", 100);
     sceneManager->updateAttribute(top->getUid(), "height", 100);
     sceneManager->updateAttribute(top->getUid(), "translateY", -100);
-    YGNodeStyleSetWidth(root->getLayoutNode(), 200.0f);
-    YGNodeStyleSetHeight(root->getLayoutNode(), 200.0f);
-    YGNodeCalculateLayout(root->getLayoutNode(), 200.0f, 200.0f, YGDirectionLTR);
+    layout::LayoutEngine{}.calculate(*root, {0, 0, 200, 200});
 
     int clickCount = 0;
     std::string payload;

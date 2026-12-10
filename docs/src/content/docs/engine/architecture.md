@@ -13,11 +13,15 @@ MachiUI is split into native engine services, renderer backends, platform hosts,
 
 ## Elements
 
-`Source/Elements` contains built-in UI element implementations. Text elements also provide layout measurement so Yoga can reserve the correct space before rendering.
+`Source/Elements` contains built-in UI element implementations. Text elements also provide layout measurement so the layout engine can reserve the correct space before rendering.
 
 ## Layout
 
-MachiUI uses Yoga for Flexbox layout. JavaScript props and class names are resolved into element attributes, then the native scene graph computes layout before rendering.
+MachiUI uses its C++ layout engine for Flexbox, Block, Grid, Stack, and Dock layout. JavaScript props and class names are resolved into element attributes, then the native scene graph computes layout before rendering.
+
+A layout pass borrows the existing element tree. Each element stores its style and a border box relative to its parent. The engine dispatches to a shared, stateless `ILayout` implementation. Measurement reads the tree and uses a pass-local cache. Arrangement writes bounds to that tree. A caller may schedule independent roots concurrently with separate contexts. Finish arranging a root before rendering, hit testing, or mutating its descendants.
+
+The default display is column flex. Use `display: block` for vertical flow, `grid` with a positive `gridColumns` count for equal-width columns and content-sized rows, or `stack` to overlay children. In a `dock` container, each child's `dock` value selects an edge or fills the remaining space in document order. All five support `position: absolute` with offsets relative to the parent's content box. These are native layout primitives with a subset of CSS properties.
 
 ## Renderer
 

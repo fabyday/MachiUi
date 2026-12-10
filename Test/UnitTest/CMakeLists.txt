@@ -47,3 +47,5 @@ addTest(ReconcilerMountTest
 
 
 addTest(ManifestTest Scripting/ManifestTest.cpp MACHIUI_TEST_LIB)
+
+addTest(LayoutTest Layout/LayoutTest.cpp MACHIUI_TEST_LIB)

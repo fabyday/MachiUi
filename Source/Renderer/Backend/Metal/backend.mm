@@ -5,6 +5,7 @@
 #import <QuartzCore/CAMetalLayer.h>
 #undef Rect
 #include "MetalRenderer.h"
+#include "Layout/LayoutEngine.h"
 #include "Core/ServiceRegistry.h"
 #include "Core/ServiceProvider.h"
 #include "Core/SceneManager.h"
@@ -227,9 +228,9 @@ std::optional<Color> backgroundColor(Element *element) {
 }
 void recordElement(Element *element, RenderQueue &queue, ViewId target, float x, float y) {
     if (!element || !element->getVisible()) return;
-    auto node = element->getLayoutNode();
-    x += YGNodeLayoutGetLeft(node); y += YGNodeLayoutGetTop(node);
-    Rect rect{x, y, YGNodeLayoutGetWidth(node), YGNodeLayoutGetHeight(node)};
+
+    x += element->layoutResult().bounds.x; y += element->layoutResult().bounds.y;
+    Rect rect{x, y, element->layoutResult().bounds.width, element->layoutResult().bounds.height};
     if (auto color = backgroundColor(element)) queue.recordCommand(target, rect, *color);
     if (!element->getText().empty()) queue.recordText(target, rect, element->getText().c_str());
     for (auto child : element->getChildren()) recordElement(child, queue, target, x, y);
@@ -255,7 +256,7 @@ void MetalRendererImpl::execute() {
             setTargetWindow(viewId, window->getNativeHandle());
             queue.recordCommand(viewId, Color::White());
             auto bounds = window->getContentBounds();
-            YGNodeCalculateLayout(graph->getRoot()->getLayoutNode(), bounds.width, bounds.height, YGDirectionLTR);
+            layout::LayoutEngine{}.calculate(*graph->getRoot(), {0, 0, bounds.width, bounds.height});
             recordElement(graph->getRoot(), queue, viewId, 0, 0);
         }
     }

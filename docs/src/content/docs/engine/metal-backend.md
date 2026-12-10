@@ -14,7 +14,7 @@ connected to the current ServiceProvider, ViewManager, and scene interfaces.
 2. The renderer registers as the `IRenderer` service and creates a Metal device, command queue, and shader pipelines.
 3. `UiEngine::mountScriptView()` creates a native view and scene, attaches them to the renderer, and runs the JavaScript module.
 4. React creates native elements through QuickJS bindings.
-5. Each frame, the renderer resolves the scene's window, runs Yoga layout, and records rectangle and text commands.
+5. Each frame, the renderer resolves the scene's window, runs native layout, and records rectangle and text commands.
 6. A `CAMetalLayer` provides a drawable; Metal encodes the commands and presents the frame.
 
 AppKit and renderer calls must run on the main thread. Layout coordinates use
@@ -35,7 +35,7 @@ backing scale, including Retina displays and window resizing.
 | macOS pointer and keyboard forwarding to the engine | Not implemented |
 | Full native-view adapter synchronization | Not implemented |
 
-Text currently uses bitmap textures and Yoga's approximate text measurement.
+Text currently uses bitmap textures and the text element’s approximate measurements.
 The example renders, but this backend is not yet a complete replacement for the
 Windows backend. Text bitmap generation also runs each frame; caching and
 performance profiling remain future work.

@@ -12,17 +12,17 @@
 
 - **Native rendering:** DirectX 12 on Windows and Metal on macOS, without an embedded browser.
 - **Declarative UI:** A React reconciler maps components and props to native scene elements through QuickJS.
-- **Flexbox layout:** Yoga computes element positions and sizes.
+- **Flexbox layout:** the layout engine computes element positions and sizes.
 - **Service architecture:** `IService`, `ServiceRegistry`, and `ServiceProvider` manage engine services.
 
 ## Architecture
 
 1. **React reconciler:** Creates and updates the native UI tree through `MachiNative` bindings.
-2. **Scene graph and layout:** C++ elements store attributes and Yoga computes their geometry.
+2. **Scene graph and layout:** C++ elements store attributes and the layout engine computes their geometry.
 3. **Platform and renderer:** Native window hosts provide windows; DirectX 12 or Metal draws the attached scenes.
 
 The macOS path is connected from `UiEngine::mountScriptView()` through ViewManager,
-React mounting, Yoga layout, and Metal frame submission. The TestUI dashboard has
+React mounting, native layout, and Metal frame submission. The TestUI dashboard has
 been built and displayed on macOS. Metal currently supports solid rectangles,
 alpha blending, Retina scaling, and basic single-line text. Images, clipping,
 font styling, text wrapping, and macOS input forwarding remain unfinished.
@@ -37,7 +37,7 @@ Run the following commands from the repository root.
 - Windows 10/11 with DirectX 12 and Visual Studio 2022 or newer, or macOS with a Metal-capable GPU and Xcode command-line tools.
 - CMake 3.10 or newer and Git.
 - Node.js and pnpm for JavaScript bundles. The documentation site uses Node.js 24 in CI.
-- Vendored QuickJS, Yoga, and spdlog dependencies.
+- Vendored QuickJS and spdlog dependencies.
 
 ### 1. Initialize Dependencies and Build JavaScript
 

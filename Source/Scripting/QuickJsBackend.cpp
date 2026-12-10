@@ -609,7 +609,7 @@ static float element_absolute_left(Element *element)
     float result = 0.0f;
     for (Element *current = element; current != nullptr; current = current->getParent())
     {
-        result += YGNodeLayoutGetLeft(current->getLayoutNode());
+        result += current->layoutResult().bounds.x;
         result += element_transform_offset(current).first;
     }
     return result;
@@ -620,7 +620,7 @@ static float element_absolute_top(Element *element)
     float result = 0.0f;
     for (Element *current = element; current != nullptr; current = current->getParent())
     {
-        result += YGNodeLayoutGetTop(current->getLayoutNode());
+        result += current->layoutResult().bounds.y;
         result += element_transform_offset(current).second;
     }
     return result;
@@ -648,8 +648,8 @@ static bool is_element_hit(Element *element, float x, float y)
 
     const float left = element_absolute_left(element);
     const float top = element_absolute_top(element);
-    const float width = YGNodeLayoutGetWidth(element->getLayoutNode());
-    const float height = YGNodeLayoutGetHeight(element->getLayoutNode());
+    const float width = element->layoutResult().bounds.width;
+    const float height = element->layoutResult().bounds.height;
     return width > 0.0f && height > 0.0f && x >= left && x <= left + width && y >= top && y <= top + height;
 }
 
@@ -1553,8 +1553,8 @@ static JSValue js_get_bounding_client_rect(JSContext *ctx, JSValueConst this_val
 
     const float left = element_absolute_left(element);
     const float top = element_absolute_top(element);
-    const float width = YGNodeLayoutGetWidth(element->getLayoutNode());
-    const float height = YGNodeLayoutGetHeight(element->getLayoutNode());
+    const float width = element->layoutResult().bounds.width;
+    const float height = element->layoutResult().bounds.height;
 
     JSValue rect = JS_NewObject(ctx);
     JS_SetPropertyStr(ctx, rect, "x", JS_NewFloat64(ctx, left));

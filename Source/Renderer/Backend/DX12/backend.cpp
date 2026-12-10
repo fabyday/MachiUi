@@ -1,3 +1,4 @@
+#include "Layout/LayoutEngine.h"
 #include "Core/IWindowHost.h"
 #include "Core/UiEngine.h"
 #include "Core/ServiceRegistry.h"
@@ -540,12 +541,12 @@ static void collectElementDrawData(
     return;
   }
 
-  YGNodeRef layoutNode = element->getLayoutNode();
+
   const auto transformOffset = getTransformOffset(element);
-  const float x = parentX + YGNodeLayoutGetLeft(layoutNode) + transformOffset.first;
-  const float y = parentY + YGNodeLayoutGetTop(layoutNode) + transformOffset.second;
-  const float elementWidth = YGNodeLayoutGetWidth(layoutNode);
-  const float elementHeight = YGNodeLayoutGetHeight(layoutNode);
+  const float x = parentX + element->layoutResult().bounds.x + transformOffset.first;
+  const float y = parentY + element->layoutResult().bounds.y + transformOffset.second;
+  const float elementWidth = element->layoutResult().bounds.width;
+  const float elementHeight = element->layoutResult().bounds.height;
 
   RECT rect{
       static_cast<LONG>(std::lround(x)),
@@ -1284,10 +1285,7 @@ static bool renderSceneToWindow(Dx12Context *context, Dx12Pipeline *pipeline, Dx
   if (graph != nullptr && graph->getRoot() != nullptr)
   {
     Element *root = graph->getRoot();
-    YGNodeRef rootNode = root->getLayoutNode();
-    YGNodeStyleSetWidth(rootNode, static_cast<float>(width));
-    YGNodeStyleSetHeight(rootNode, static_cast<float>(height));
-    YGNodeCalculateLayout(rootNode, static_cast<float>(width), static_cast<float>(height), YGDirectionLTR);
+    layout::LayoutEngine{}.calculate(*root, {0, 0, static_cast<float>(width), static_cast<float>(height)});
     collectElementDrawData(
         root,
         0.0f,
