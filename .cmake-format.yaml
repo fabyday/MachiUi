@@ -1,6 +1,7 @@
 parse:
   additional_commands:
     machi_add_module:
+      flags: []
       kwargs:
         TARGET_NAME: 1
         SOURCES: "*"
@@ -10,7 +11,14 @@ parse:
 
 format:
   tab_size: 4
-  line_width: 100
   dangle_parens: true
-  dangle_align: prefix
-  max_subgroups_hwrap: 0
+  # 함수 전체와 각 키워드 내부의 줄바꿈을 강제
+  always_wrap:
+    - machi_add_module
+    - machi_add_module/SOURCES
+    - machi_add_module/MODULES
+    - machi_add_module/EXCLUDE_MODULES
+    - machi_add_module/DEFINES
+  # 2개 인자를 한 줄에 가로로 유지하려면 2 이상으로 설정 (1로 하면 한 줄에 하나씩 세로로 나열)
+  max_pargs_hwrap: 4
+  max_subgroups_hwrap: 1
